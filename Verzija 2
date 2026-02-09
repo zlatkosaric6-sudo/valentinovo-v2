@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoćeš li biti moje Valentinovo? 💕</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background: rgba(255,255,255,0.95);
+            padding: 50px 30px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #d63384;
+            margin-bottom: 30px;
+        }
+
+        .gif-container {
+            font-size: 120px;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%,100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .buttons-container {
+            position: relative;
+            margin-top: 40px;
+            min-height: 70px;
+        }
+
+        button {
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            padding: 15px 40px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: white;
+            position: relative;
+            z-index: 1000;
+            touch-action: manipulation;
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #aaa, #888);
+            color: white;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            touch-action: none;
+        }
+
+        .success-message {
+            display: none;
+            margin-top: 30px;
+            font-size: 2em;
+            color: #d63384;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Hoćeš li biti moje Valentinovo? 💕</h1>
+
+    <div class="gif-container" id="gif">🥺</div>
+
+    <div class="buttons-container" id="buttons">
+        <button class="yes-btn" id="yesBtn">DA ✅</button>
+        <button class="no-btn" id="noBtn">NE</button>
+    </div>
+
+    <div class="success-message" id="success">
+        Yay!!! 💖 Znao sam! 😏
+    </div>
+</div>
+
+<script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const gif = document.getElementById('gif');
+    const success = document.getElementById('success');
+    const buttons = document.getElementById('buttons');
+
+    const sad = ['🥺','🥹','😢','😭'];
+    const happy = ['😍','🥰','🎉','💖'];
+
+    let done = false;
+
+    setInterval(() => {
+        if (!done) {
+            gif.textContent = sad[Math.floor(Math.random() * sad.length)];
+        }
+    }, 2000);
+
+    // NE gumb bježi (desktop + mobile)
+    noBtn.addEventListener('pointerenter', () => {
+        if (done) return;
+
+        const x = Math.random() * (window.innerWidth - 120);
+        const y = Math.random() * (window.innerHeight - 80);
+
+        noBtn.style.position = 'fixed';
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+    });
+
+    // DA gumb
+    yesBtn.addEventListener('click', () => {
+        if (done) return;
+        done = true;
+
+        gif.textContent = happy[Math.floor(Math.random() * happy.length)];
+        buttons.style.display = 'none';
+        success.classList.add('show');
+
+        confetti();
+    });
+
+    function confetti() {
+        for (let i = 0; i < 40; i++) {
+            const c = document.createElement('div');
+            c.style.position = 'fixed';
+            c.style.left = Math.random() * 100 + '%';
+            c.style.top = '-10px';
+            c.style.width = '10px';
+            c.style.height = '10px';
+            c.style.borderRadius = '50%';
+            c.style.background = `hsl(${Math.random()*360},100%,60%)`;
+            c.style.animation = 'fall 3s linear forwards';
+            document.body.appendChild(c);
+
+            setTimeout(() => c.remove(), 3000);
+        }
+    }
+
+    const style = document.createElement('style');
+    style.innerHTML = `
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    `;
+    document.head.appendChild(style);
+</script>
+
+</body>
+</html>
